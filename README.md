@@ -310,6 +310,15 @@ $$\text{Final Score} = \min(100.0, \text{round}(\text{Base Score} + \text{Verifi
 
 ---
 
+## Data Privacy and Deployment Considerations
+
+- Use synthetic student profiles for public demonstrations; do not publish real student contact details or registration numbers.
+- Keep local environment files and populated SQLite databases out of public commits.
+- Before institutional deployment, implement authentication and role-based authorization, review data retention requirements, and restrict access to student records.
+- Treat match scores as decision support, not as a substitute for human assessment of candidates.
+
+---
+
 ## Future Work
 
 - **Role-Based Access Control (RBAC)**: JWT-based authentication separating Faculty/Admins from Student self-service profiles.
