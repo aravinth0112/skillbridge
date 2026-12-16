@@ -162,6 +162,15 @@ Once running, open your browser:
 
 ---
 
+## Local Setup Troubleshooting
+
+- **Dependency errors:** Confirm Python 3.11 is selected and reinstall dependencies using `py -3.11 -m pip install -r requirements.txt`.
+- **Port 8000 already in use:** Stop the existing development server or start Uvicorn with `--port 8001` and use that port in the browser.
+- **Ollama unavailable:** Check `/api/v1/ai/status`; keyword search remains available without Ollama.
+- **Database location:** Run setup and server commands from the repository root so relative SQLite paths resolve consistently.
+
+---
+
 ## Running the Automated Test Suite
 
 Run pytest to execute all 24 comprehensive unit and integration tests:
