@@ -1,8 +1,36 @@
-# SkillBridge – Smart Student Skill Finder & Project Matcher
+<div align="center">
+
+# SkillBridge
+
+**Explainable student–project matching, powered by structured skill data.**
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-d97757?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-171717?style=flat-square)
+![SQLite](https://img.shields.io/badge/SQLite-Database-d97757?style=flat-square)
+
+[Live demo](https://skillbridge-phi-eight.vercel.app) · [Setup](#setup-steps-windows) · [Matching algorithm](#match-score-formula--worked-example) · [Contribute](CONTRIBUTING.md)
+
+</div>
 
 SkillBridge is an intelligent university candidate matching and skill discovery platform built with **FastAPI**, **SQLAlchemy ORM**, **SQLite**, and **Pydantic v2**. It empowers academic institutions, research labs, and project coordinators to move beyond static resume files and manually shortlisting the same familiar students. SkillBridge answers the essential question: *"I have a project requiring X, Y, and Z skills. Who fits best, and why?"*
 
 ---
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Student skill profiles] --> C[Weighted matching]
+    B[Project requirements] --> C
+    C --> D[Ranked candidates]
+    D --> E[Human review and shortlist]
+    F[Natural language query] --> G[Ollama or keyword parser]
+    G --> H[Structured search filters]
+```
+
+SkillBridge uses deterministic weighted scoring for candidate ranking; the optional language model assists search rather than deciding candidate suitability.
+
+If this project is useful to your research or development, consider starring it or sharing constructive feedback through [GitHub Issues](https://github.com/aravinth0112/skillbridge/issues).
 
 ## Features
 
@@ -10,7 +38,7 @@ SkillBridge is an intelligent university candidate matching and skill discovery 
 - **Full RESTful CRUD Operations**: Robust endpoints for all 8 resources with proper HTTP status codes (`201 Created`, `204 No Content`, `404 Not Found`, `409 Conflict`, `422 Unprocessable Entity`).
 - **Active Foreign Key Enforcement**: SQLite `PRAGMA foreign_keys=ON` automatically enabled on every connection. Deleting departments with courses or courses with students is blocked with `409 Conflict`.
 - **Explainable Matching Engine**: Pure mathematical scoring function evaluating required skill levels with weights (1–5), capping over-qualification at 100%, and granting verification bonuses up to +5%.
-- **Zero-Downtime Natural Language Search**: Optional AI parser with local **Ollama** converting plain-English queries into JSON filters. Automatically falls back to regex keyword parsing if Ollama is offline (no 500 errors).
+- **Natural Language Search with Keyword Fallback**: Optional AI parser with local **Ollama** converting plain-English queries into JSON filters. Automatically falls back to regex keyword parsing if Ollama is offline.
 - **Responsive Web Dashboard**: Clean vanilla HTML5, CSS3, and local **Chart.js** interface for browsing profiles, running live match algorithms, and managing candidate shortlists.
 
 ---
@@ -24,7 +52,7 @@ SkillBridge is an intelligent university candidate matching and skill discovery 
 | **Database Engine**| SQLite (`skillbridge.db`) | Zero configuration, single-file storage, ideal for local university evaluations |
 | **ORM** | SQLAlchemy 2.0 | Explicit Python object-relational mapping, connection listeners, cascades |
 | **Validation** | Pydantic v2 | Strict request/response data contracts, regex validation, email checking |
-| **Testing** | Pytest + HTTPX | Full test coverage for CRUD, foreign key constraints, and boundary conditions |
+| **Testing** | Pytest + HTTPX | Tests for CRUD, foreign key constraints, and boundary conditions |
 | **Frontend** | Vanilla JS + Chart.js | Zero build tools, offline vendor assets, safe DOM manipulation (`textContent`) |
 | **Local AI (Opt)**| Ollama (`llama3.2`) | Local private LLM natural language filter parser; never writes raw SQL |
 
@@ -183,7 +211,7 @@ All tests run against isolated in-memory/test SQLite databases with complete ver
 - Duplicate unique constraints and cascade deletion behaviors
 - 409 Conflict handling on restricted parent deletes
 - Pure matching formula calculations and boundary conditions
-- Mocked Ollama AI search parsing and zero-downtime keyword fallback
+- Mocked Ollama AI search parsing and keyword fallback
 
 ---
 
