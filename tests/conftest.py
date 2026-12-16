@@ -1,18 +1,18 @@
-import os
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
 from app.main import app as fastapi_app
 
-TEST_DB_FILE = "./test_skillbridge.db"
-TEST_DATABASE_URL = f"sqlite:///{TEST_DB_FILE}"
+TEST_DATABASE_URL = "sqlite://"
 
 test_engine = create_engine(
     TEST_DATABASE_URL,
-    connect_args={"check_same_thread": False}
+    connect_args={"check_same_thread": False},
+    poolclass=StaticPool,
 )
 
 @event.listens_for(test_engine, "connect")
