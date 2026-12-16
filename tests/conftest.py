@@ -28,8 +28,10 @@ def clean_db():
     # Fresh schema for every test ensures clean state and real commits
     Base.metadata.drop_all(bind=test_engine)
     Base.metadata.create_all(bind=test_engine)
-    yield
-    Base.metadata.drop_all(bind=test_engine)
+    try:
+        yield
+    finally:
+        Base.metadata.drop_all(bind=test_engine)
 
 @pytest.fixture()
 def client():
@@ -41,6 +43,8 @@ def client():
             db.close()
 
     fastapi_app.dependency_overrides[get_db] = override_get_db
-    with TestClient(fastapi_app) as test_client:
-        yield test_client
-    fastapi_app.dependency_overrides.clear()
+    try:
+        with TestClient(fastapi_app) as test_client:
+            yield test_client
+    finally:
+        fastapi_app.dependency_overrides.pop(get_db, None)
